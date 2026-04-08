@@ -7,11 +7,11 @@ from collections import defaultdict
 pygame.init()
 pygame.mixer.init(frequency=44100, size=-16, channels=2, buffer=512)
 
-# Set up borderless window to fill screen without changing resolution
-info = pygame.display.Info()
-SCREEN_WIDTH = info.current_w
-SCREEN_HEIGHT = info.current_h
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.NOFRAME)  # Borderless full-size window
+# Set up windowed GUI (not fullscreen)
+
+SCREEN_WIDTH = 1200
+SCREEN_HEIGHT = 800
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))  # Standard windowed mode
 
 KEYBOARD_HEIGHT = SCREEN_HEIGHT * 3 // 4  # Keyboard takes 75% of height for larger keys
 TRACK_HEIGHT = SCREEN_HEIGHT - KEYBOARD_HEIGHT
@@ -170,7 +170,7 @@ while running:
                 pressed_keys.discard(note)
         elif event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = pygame.mouse.get_pos()
-            for rect, note, _ in key_rects:
+            for rect, note, _ in reversed(key_rects):
                 if rect.collidepoint(mouse_pos):
                     sounds[note].play()
                     mouse_pressed_note = note
